@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小笠原くんの書斎</title>
+<meta name="description" content="小笠原くんがやりたいことをやる書斎です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3ECDD;      /* 和紙 */
+    --paper-card: #FBF7EE; /* 白い和紙 */
+    --line: #D9CCB2;       /* 罫線 */
+    --ink: #2A231E;        /* 墨 */
+    --sub: #5B5046;        /* 薄墨 */
+    --wood: #5A3E2B;       /* 木 */
+    --wood-dark: #3E2A1D;
+    --ai: #2D4659;         /* 藍 */
+    --ai-dark: #1F3242;
+    --shu: #B23A2B;        /* 朱 */
+    --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+    --title: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--mincho);
+    color: var(--ink);
+    line-height: 1.8;
+    background-color: var(--paper);
+    /* 和紙の繊維のようなかすかな模様 */
+    background-image:
+      radial-gradient(rgba(90, 62, 43, .05) 1px, transparent 1.2px),
+      radial-gradient(rgba(90, 62, 43, .035) 1px, transparent 1.2px);
+    background-size: 23px 23px, 37px 37px;
+    background-position: 0 0, 11px 17px;
+  }
+  a { color: inherit; }
+
+  /* ===== ヘッダー：鴨居（木の梁）と題字 ===== */
+  .beam {
+    height: 18px;
+    background: var(--wood);
+    border-bottom: 4px solid var(--wood-dark);
+    box-shadow: 0 3px 8px rgba(62, 42, 29, .25);
+  }
+  header {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 20px 40px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+    font-family: var(--title);
+    font-weight: 900;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    letter-spacing: .18em;
+    line-height: 1.3;
+  }
+  /* 二重の罫線 */
+  .rule {
+    max-width: 1040px;
+    margin: 0 auto;
+    border: 0;
+    height: 6px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    opacity: .55;
+  }
+
+  /* ===== 書棚（一覧） ===== */
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 36px 20px 64px;
+  }
+  .shelf-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 24px;
+  }
+  .shelf-head h2 {
+    margin: 0;
+    font-family: var(--title);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: .3em;
+  }
+  .count { margin: 0; color: var(--sub); font-size: .95rem; letter-spacing: .08em; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 28px;
+  }
+  .card {
+    position: relative;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    box-shadow: 0 1px 0 var(--line), 0 6px 16px rgba(62, 42, 29, .08);
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 1px 0 var(--line), 0 12px 24px rgba(62, 42, 29, .14); }
+  .thumb {
+    display: block;
+    margin: 12px 12px 0;
+    aspect-ratio: 16 / 9;
+    background: #E8DFCC;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb .noimg {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    font-size: 3rem;
+  }
+  .body { padding: 16px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .body h3 {
+    margin: 0 0 6px;
+    font-family: var(--title);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: .1em;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .body p { margin: 4px 0 18px; color: var(--sub); font-size: .95rem; flex: 1; }
+  .body p .ph { white-space: nowrap; }
+  .play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    text-decoration: none;
+    font-family: var(--title);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: .3em;
+    background: var(--ai);
+    color: #FBF7EE;
+    border-radius: 3px;
+    box-shadow: 0 3px 0 var(--ai-dark);
+    transition: background .15s ease, transform .1s ease, box-shadow .1s ease;
+  }
+  .play:hover { background: var(--ai-dark); color: #FBF7EE; }
+  .play:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ai-dark); }
+  .play:focus-visible { outline: 3px solid var(--shu); outline-offset: 3px; }
+  .play svg { width: 16px; height: 16px; }
+
+  /* ===== フッター：床板 ===== */
+  footer {
+    background: var(--wood);
+    border-top: 4px solid var(--wood-dark);
+    color: #E9DCC6;
+    text-align: center;
+    padding: 28px 16px 32px;
+    font-size: .9rem;
+    letter-spacing: .1em;
+  }
+  footer small { font-size: inherit; }
+
+  @media (max-width: 480px) {
+    header { padding: 40px 16px 28px; }
+    header h1 { letter-spacing: .1em; }
+    main { padding: 28px 16px 48px; }
+    .grid { gap: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="beam" aria-hidden="true"></div>
+<header>
+  <h1>小笠原くんの書斎</h1>
+</header>
+<hr class="rule">
+
+<main>
+  <div class="shelf-head">
+    <h2>書棚</h2>
+    <p class="count" id="count"></p>
+  </div>
+  <div class="grid" id="works"></div>
+</main>
+
+<footer>
+  <small>&copy; <span id="year"></span> 小笠原くんの書斎</small>
+</footer>
+
+<script>
+  // ===== 作品一覧 =====
+  // 作品を追加するときは、この配列のいちばん下に { ... } を1つ足すだけ。
+  // （下に足したものほど、一覧では左側・上側に表示されます）
+  //   title  : 作品名
+  //   desc   : ひとこと説明（改行してよい場所に | を入れる。| は画面には出ません）
+  //   thumb  : サムネイル画像のパス（images フォルダに入れる。なければ "" でOK → emojiを表示）
+  //   emoji  : サムネイルがないときの代わりの絵文字
+  //   url    : 作品のURL
+  //   button : ボタンの文字（ゲームなら "遊ぶ"、読みものなら "読む" など。省略すると "開く"）
+  const works = [
+    {
+      title: "井の中の蛙",
+      desc: "蛙の|鳴き声が|聞こえるまでの|時間で、|井戸の|深さを|当てよう。|耳で|遊ぶ|全3ラウンド。",
+      thumb: "images/inonakano-kawazu.png",
+      emoji: "🐸",
+      url: "https://ogasawara9un.github.io/inonakano-kawazu/",
+      button: "遊ぶ"
+    },
+    {
+      title: "凄まじく速い手刀",
+      desc: "枠が|黄色く|光った|瞬間に|フリック。|240 km/h以上の|手刀で、|気づかれずに|客を|倒していこう。",
+      thumb: "images/susamajiku-hayai-shutou.png",
+      emoji: "🖐️",
+      url: "https://ogasawara9un.github.io/susamajiku-hayai-shutou/",
+      button: "遊ぶ"
+    },
+    // {
+    //   title: "次の作品",
+    //   desc: "ひとこと|説明",
+    //   thumb: "images/xxxx.png",
+    //   emoji: "📖",
+    //   url: "https://ogasawara9un.github.io/xxxx/",
+    //   button: "開く"
+    // },
+  ];
+
+  // ===== 表示処理（ここは触らなくてOK） =====
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // 数字を漢数字に（1 → 一、12 → 十二、30 → 三十）
+  const kanjiNum = (n) => {
+    const d = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+    if (n < 10) return d[n];
+    const tens = Math.floor(n / 10), ones = n % 10;
+    return (tens === 1 ? "" : d[tens]) + "十" + d[ones];
+  };
+
+  const list = document.getElementById("works");
+  // 説明文は | の所でだけ改行する（| がなければ普通に改行）
+  const phrases = (s) => s.includes("|") ? s.split("|").map((t) => `<span class="ph">${esc(t)}</span>`).join("<wbr>") : esc(s);
+
+  const openIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
+
+  // 新しい作品ほど前に並べる
+  list.innerHTML = [...works].reverse().map((g) => `
+    <article class="card">
+      <a class="thumb" href="${esc(g.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        ${g.thumb
+          ? `<img src="${esc(g.thumb)}" alt="" loading="lazy"
+               onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'noimg',textContent:'${esc(g.emoji || "📖")}'}))">`
+          : `<span class="noimg">${esc(g.emoji || "📖")}</span>`}
+      </a>
+      <div class="body">
+        <h3>${esc(g.title)}</h3>
+        <p>${phrases(g.desc)}</p>
+        <a class="play" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.button || "開く")}${openIcon}</a>
+      </div>
+    </article>
+  `).join("");
+
+  document.getElementById("count").textContent = `所蔵 ${kanjiNum(works.length)} 作`;
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
